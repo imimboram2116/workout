@@ -93,11 +93,12 @@
   </header>
   <div class="progress"><div id="bar"></div></div>
   <div class="progress-label" id="plabel"></div>
-  <div class="note"><b>20:00 시작, 오늘은 두 종목</b>
+  <div class="note"><b>20:00 시작, 오늘은 두 종목 + 선택 두 종목</b>
   <ul style="margin:6px 0 0;padding-left:18px">
     <li>22:10까지는 시작 (평일 센터 마감 22:50)</li>
     <li>서서 하는 풀다운, 푸시다운은 오늘 뺌 (12/7에 뒤로 갈수록 무릎이 콕콕했음)</li>
     <li>하체와 걷기도 오늘은 쉼</li>
+    <li>③ 숄더 프레스 머신, ④ 데드버그는 추가 종목. 여력 있고 무릎 괜찮을 때만 (안 해도 미달 아님)</li>
     <li>무릎이 콕콕하면 그 종목은 그 자리에서 빼기</li>
   </ul></div>
   <div class="legend"><span><i style="background:var(--hit)"></i>주로 자극</span><span><i style="background:var(--hit2)"></i>같이 쓰임</span><span><i style="background:var(--avoid)"></i>여기가 당기면 자세 점검</span></div>
@@ -108,7 +109,8 @@
   <div class="credits">
     그림 출처 (위키미디어 공용, Everkinetic, CC BY-SA 3.0):
     <a href="https://commons.wikimedia.org/wiki/File:Climbers-chin-up-1.png">턱걸이 1</a>, <a href="https://commons.wikimedia.org/wiki/File:Climbers-chin-up-2.png">2</a>,
-    <a href="https://commons.wikimedia.org/wiki/File:Cable-seated-rows-1.png">시티드 케이블 로우 1</a>, <a href="https://commons.wikimedia.org/wiki/File:Cable-seated-rows-2.png">2</a>.
+    <a href="https://commons.wikimedia.org/wiki/File:Cable-seated-rows-1.png">시티드 케이블 로우 1</a>, <a href="https://commons.wikimedia.org/wiki/File:Cable-seated-rows-2.png">2</a>,
+    <a href="https://commons.wikimedia.org/wiki/File:Shoulder-press-machine-1.png">숄더 프레스 머신 1</a>, <a href="https://commons.wikimedia.org/wiki/File:Shoulder-press-machine-2.png">2</a>.
     크기와 파일 형식만 바꿨고 내용은 고치지 않음. 몸 윤곽 그림은 직접 그린 것.
   </div>
 </main>
@@ -154,6 +156,36 @@ const EXERCISES = [
       { t: "내려갈 때 2초 천천히" }
     ],
     sets: [ { kg: 0, goal: "15" }, { kg: 0, goal: "15" }, { kg: 0, goal: "15" }, { kg: 0, goal: "15", optional: true } ]
+  },
+  {
+    id: "smp", photos: [ { src: "img/smp-1.jpg", cap: "시작" }, { src: "img/smp-2.jpg", cap: "끝" } ], figs: [ { view: "front", main: ["frontDelt"], sub: ["sideDelt"], cap: "어깨 앞쪽이 주로, 옆쪽도 같이" } ],
+    name: "③ 숄더 프레스 머신 (추가, 선택)",
+    presc: "5kg × 15회 × 3세트 (상체 B와 같은 처방). 앉아서 하는 종목이라 넣음. 12/12에 무릎 통증 보고 없음",
+    target: "어깨 앞쪽~옆쪽",
+    cues: [
+      { warn: true, t: "무릎이 콕콕하면 그 자리에서 멈춤 (12/10 펙덱은 앉아서 하는데도 콕콕해서 오늘 뺌)" },
+      { warn: true, t: "앉고 일어날 때 손으로 짚고 일어나기. 왼다리로 밀어 일어나지 않기" },
+      { t: "밀기 전에 어깨 내리기" },
+      { t: "좌석은 조금 높이고, 팔꿈치는 몸통보다 살짝 앞(손목 아래)" },
+      { t: "등을 등받이에 붙이고, 뒤통수는 등받이에 가볍게" },
+      { t: "맨 위에서 팔꿈치를 끝까지 잠그지 않기" }
+    ],
+    sets: [ { kg: 5, goal: "15", optional: true }, { kg: 5, goal: "15", optional: true }, { kg: 5, goal: "15", optional: true } ]
+  },
+  {
+    id: "deadbug", place: "home", photos: [], figs: [],
+    name: "④ 데드버그 (집에서, 시간 남으면)",
+    presc: "좌우 번갈아 8회씩 × 2세트. 주 1~2회 붙이는 코어 종목이라 못 해도 괜찮음",
+    target: "배 깊은 쪽, 허리 보호",
+    link: { href: "https://www.youtube.com/results?search_query=" + encodeURIComponent("데드버그 운동 자세"), t: "자세 영상 찾아보기 (유튜브 검색)" },
+    cues: [
+      { t: "등을 대고 누워 팔은 천장으로, 엉덩이와 무릎은 90도로 들어 올린 자세에서 시작" },
+      { t: "허리를 바닥에 붙인 채, 반대쪽 팔과 다리를 천천히 뻗었다가 돌아오기. 숨은 뻗을 때 내쉬기" },
+      { t: "허리가 바닥에서 뜨면 다리를 덜 뻗기" },
+      { warn: true, t: "왼쪽 무릎이 당기면 다리는 90도로 둔 채 팔만 움직이기. 그래도 아프면 멈춤" },
+      { warn: true, t: "눕고 일어날 때 옆으로 돌아 손으로 짚고 일어나기. 왼무릎으로 바닥을 짚지 않기" }
+    ],
+    sets: [ { kg: 0, goal: "8", optional: true }, { kg: 0, goal: "8", optional: true } ]
   }
 ];
 
