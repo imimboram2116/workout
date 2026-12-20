@@ -173,9 +173,27 @@ const EXERCISES = [
       { warn: true, t: "서서 하는 동작이라 무릎은 살짝 풀고 두 발에 고르게. 끝나고 어깨 열감이 있으면 메모 (10/22, 11/4, 11/30 10kg 뒤 열감 이력)" }
     ],
     sets: [ { kg: 10, goal: "15" }, { kg: 10, goal: "15" }, { kg: 10, goal: "15" } ]
+  },
+  {
+    id: "ohe", photos: [],
+    figs: [ { view: "back", main: ["triceps"], sub: [], cap: "팔 뒤쪽(삼두)" }, { view: "front", main: [], sub: [], avoid: ["frontDelt"], cap: "어깨가 뜨거우면 멈춤" } ],
+    name: "④ 덤벨 오버헤드 트라이셉스 익스텐션 (③ 기구가 안 빌 때 대신)",
+    presc: "4kg × 15회 × 3세트, 앉아서. 9/23 바꾸기 전 마지막 처방. 5kg은 팔꿈치·손목 무리 이력이 있어 쓰지 않음",
+    target: "팔 뒤쪽(삼두)",
+    link: { href: "https://www.youtube.com/results?search_query=" + encodeURIComponent("앉아서 덤벨 오버헤드 트라이셉스 익스텐션 자세"), t: "자세 영상 찾아보기 (유튜브 검색). 공개 그림을 못 받아 사진은 생략" },
+    cues: [
+      { t: "1. 등받이 있는 벤치에 앉아 등을 붙이고, 두 발은 바닥에 편하게" },
+      { t: "2. 덤벨 한 개를 두 손바닥으로 위쪽 원판을 받치듯 잡고 머리 위로 똑바로 들기" },
+      { t: "3. 윗팔은 귀 옆에 세워 고정. 팔꿈치는 앞을 향하게, 양옆으로 벌어지지 않게" },
+      { t: "4. 팔꿈치 아래만 접어 덤벨을 머리 뒤로 2초 천천히 내리기 (뒤통수 아래, 목 뒤 근처까지)" },
+      { t: "5. 팔꿈치를 펴며 다시 올리기. 맨 위에서 팔꿈치를 세게 잠그지 않기" },
+      { t: "6. 허리가 젖혀지지 않게 배에 힘. 갈비뼈가 앞으로 들리면 무게가 무거운 것" },
+      { warn: true, t: "팔꿈치, 손목, 뒤어깨에 열감이나 통증이 오면 그 자리에서 멈춤 (9/23 5kg에서 팔꿈치·손목 무리)" },
+      { warn: true, t: "덤벨은 앉은 뒤 받아 들고, 끝나면 내려놓고 손으로 짚고 일어나기. 왼다리로 밀어 일어나지 않기" }
+    ],
+    sets: [ { kg: 4, goal: "15", optional: true }, { kg: 4, goal: "15", optional: true }, { kg: 4, goal: "15", optional: true } ]
   }
 ];
-
 const PAGE_DATE = "2026-12-20";
 const pad = n => String(n).padStart(2, "0");
 const dateKey = PAGE_DATE;
