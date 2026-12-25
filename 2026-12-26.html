@@ -74,6 +74,7 @@
   .photos figure { margin: 0; flex: 1; min-width: 0; max-width: 240px; text-align: center; font-size: 12px; color: var(--sub); }
   .photos img { width: 100%; height: 190px; object-fit: contain; background: #fff; border-radius: 8px; border: 1px solid var(--line); }
   .link { display: inline-block; margin-top: 8px; font-size: 14px; color: var(--accent); }
+  .link.rc { margin-right: 14px; font-weight: 600; }
   .credits { margin-top: 20px; font-size: 11px; color: var(--sub); }
   .credits a { color: var(--sub); }
   .figs { display: flex; gap: 8px; margin-top: 10px; }
@@ -106,6 +107,13 @@
   <h2 class="home-h" id="homeH">집에 와서 (맨몸, 기구 없음)</h2>
   <div id="homeList"></div>
   <textarea class="memo" id="memo" rows="3" placeholder="메모: 무릎, 허리 상태, 자극 위치 등"></textarea>
+  <div class="credits">
+    그림 출처 (위키미디어 공용, Everkinetic, CC BY-SA 3.0):
+    <a href="https://commons.wikimedia.org/wiki/File:Lying_leg_curl_machine_1.svg">라잉 레그컬 1</a>, <a href="https://commons.wikimedia.org/wiki/File:Lying_leg_curl_machine_2.svg">2</a>,
+    <a href="https://commons.wikimedia.org/wiki/File:Leg-extensions-1-672x1024.png">레그 익스텐션 1</a>, <a href="https://commons.wikimedia.org/wiki/File:Leg-extensions-2-672x1024.png">2</a>,
+    <a href="https://commons.wikimedia.org/wiki/File:Hyperextensions-1.png">백 익스텐션 1</a>, <a href="https://commons.wikimedia.org/wiki/File:Hyperextensions-2.png">2</a>.
+    크기와 파일 형식만 바꿨고 내용은 고치지 않음. 불가리안, 힙 어덕션(앉는 기계)은 맞는 자유 이용 그림이 없어 RepCount 링크만 둠.
+  </div>
   
 </main>
 <div class="bar">
@@ -117,7 +125,7 @@
 <script>
 const EXERCISES = [
   {
-    id: "bulg", photos: [], figs: [],
+    id: "bulg", rc: "bulgarian-split-squat", photos: [], figs: [],
     name: "① 불가리안 스플릿 스쿼트 (맨몸)",
     presc: "맨몸, 좌우 각 5회 × 4세트 (균형 동작이라 맨 앞)",
     target: "엉덩이, 앞벅지",
@@ -131,7 +139,7 @@ const EXERCISES = [
     sets: [ { kg: 0, goal: "5" }, { kg: 0, goal: "5" }, { kg: 0, goal: "5" }, { kg: 0, goal: "5" } ]
   },
   {
-    id: "curl", photos: [], figs: [],
+    id: "curl", rc: "lying-leg-curl", photos: [ { src: "img/legcurl-1.png", cap: "시작 (패드는 발목 바로 위)" }, { src: "img/legcurl-2.png", cap: "끝 (골반 뜨기 전까지만 접기)" } ], figs: [],
     name: "② 라잉 레그컬",
     presc: "10kg × 15회 × 3세트, 끝까지 접지 않기, 내려올 때 무릎 끝까지 안 펴기",
     target: "뒷벅지(햄스트링)",
@@ -153,7 +161,7 @@ const EXERCISES = [
     sets: [ { kg: 10, goal: "15" }, { kg: 10, goal: "15" }, { kg: 10, goal: "15" } ]
   },
   {
-    id: "add", photos: [], figs: [],
+    id: "add", rc: "hip-adduction", photos: [], figs: [],
     name: "③ 힙 어덕션",
     presc: "32kg × 15회 × 3세트, 시작 폭 좁게 (무게 동결. 32kg 다음 단계는 40kg라 올리지 않기)",
     target: "허벅지 안쪽(내전근)",
@@ -167,7 +175,7 @@ const EXERCISES = [
     sets: [ { kg: 32, goal: "15" }, { kg: 32, goal: "15" }, { kg: 32, goal: "15" } ]
   },
   {
-    id: "ext", photos: [], figs: [],
+    id: "ext", rc: "leg-extension", photos: [ { src: "img/legext-1.png", cap: "시작 (무릎 접고 앉기)" }, { src: "img/legext-2.jpg", cap: "끝 (튕기지 않고 위에서 1초)" } ], figs: [],
     name: "④ 레그 익스텐션",
     presc: "10kg × 15회 × 2세트, 튕기지 않고 위에서 1초 (무릎이 무거우면 그 자리에서 빼기)",
     target: "앞벅지(대퇴사두)",
@@ -181,7 +189,7 @@ const EXERCISES = [
     sets: [ { kg: 10, goal: "15" }, { kg: 10, goal: "15" } ]
   },
   {
-    id: "back", photos: [], figs: [],
+    id: "back", rc: "back-extension", photos: [ { src: "img/backext-2.jpg", cap: "시작 (허리 숙임)" }, { src: "img/backext-1.jpg", cap: "끝 (몸이 일직선, 더 젖히지 않기). 손은 가슴 앞 X자로" } ], figs: [],
     name: "⑤ 기립근 (45도 백 익스텐션)",
     presc: "맨몸, 손 가슴 앞 X자 × 5회 × 4세트",
     target: "허리 양옆 근육(척추기립근)",
@@ -290,6 +298,7 @@ EXERCISES.forEach(ex => {
     <div class="presc">${ex.presc}</div>
     ${ex.photos.length ? `<div class="photos">${ex.photos.map(p => `<figure><img src="${p.src}" alt="${ex.name} ${p.cap}" loading="lazy"><figcaption>${p.cap}</figcaption></figure>`).join("")}</div>` : ""}
     <div class="target">자극점: <b>${ex.target}</b></div>
+    ${ex.rc ? `<a class="link rc" href="https://www.repcountapp.com/exercises/${ex.rc}" target="_blank" rel="noopener">자세 그림 보기 (RepCount)</a>` : ""}
     ${ex.link ? `<a class="link" href="${ex.link.href}" target="_blank" rel="noopener">${ex.link.t}</a>` : ""}
     <div class="figs">${ex.figs.map(f => `<div class="fig">${bodySvg(f)}${f.cap}</div>`).join("")}</div>
     <details open><summary>주의점</summary><ul>${ex.cues.map(c => `<li class="${c.warn ? "warn" : ""}">${c.t}</li>`).join("")}</ul></details>
